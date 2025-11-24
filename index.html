@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Seu Site — Landing</title>
+  <meta name="description" content="Página inicial simples e responsiva gerada automaticamente." />
+  <style>
+    /* reset mínimo */
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{background:linear-gradient(180deg,#071025 0%, #081226 60%);color:#e6eef6;line-height:1.4}
+    .wrap{max-width:1100px;margin:40px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#0ea5a0);display:grid;place-items:center;font-weight:700;color:#021124}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:0.95rem}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:32px;align-items:center}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:26px;border-radius:14px;box-shadow:0 6px 18px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.04)}
+    h1{font-size:clamp(1.6rem,2.6vw,2.6rem);margin-bottom:12px}
+    p.lead{color:var(--muted);margin-bottom:18px}
+    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+    .f{background:var(--glass);padding:10px;border-radius:10px;font-size:0.95rem;color:var(--muted)}
+    .cta{margin-top:18px}
+    .btn{background:var(--accent);color:#021124;padding:10px 14px;border-radius:10px;border:none;font-weight:600;cursor:pointer}
+    .mini{font-size:0.9rem;color:var(--muted);margin-top:8px}
+    form input, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;margin-top:10px}
+    form label{font-size:0.9rem;color:var(--muted)}
+    footer{margin-top:34px;text-align:center;color:var(--muted);font-size:0.9rem;padding:18px 0}
+    /* responsivo */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr; padding-top:10px}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">JS</div>
+        <div>
+          <strong>Seu Site</strong>
+          <div style="font-size:0.85rem;color:var(--muted)">Landing minimal e responsiva</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Contato</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="card">
+        <h1>Site funcional. Rápido. Sem enrolação.</h1>
+        <p class="lead">Página pronta para mostrar seu projeto, serviço ou portfólio. Otimizada para mobile, fácil de customizar.</p>
+
+        <div class="features">
+          <div class="f"><strong>Responsivo</strong><div class="mini">Funciona em celular e desktop</div></div>
+          <div class="f"><strong>Leve</strong><div class="mini">Carregamento rápido</div></div>
+          <div class="f"><strong>Fácil deploy</strong><div class="mini">GitHub Pages / Netlify</div></div>
+          <div class="f"><strong>Formulário</strong><div class="mini">Integra com Formspree ou backend</div></div>
+        </div>
+
+        <div class="cta">
+          <button class="btn" id="primaryBtn">Quero esse site</button>
+          <div class="mini">Clique e copie o HTML, ou veja instruções de deploy abaixo.</div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h3 id="servicos">Contato rápido</h3>
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <label for="name">Nome</label>
+          <input id="name" name="name" required placeholder="Seu nome" />
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" required placeholder="seu@exemplo.com" />
+          <label for="msg">Mensagem</label>
+          <textarea id="msg" name="message" rows="5" placeholder="O que precisa?" required></textarea>
+          <button class="btn" style="width:100%;margin-top:12px">Enviar</button>
+          <div id="formResult" class="mini" aria-live="polite" style="margin-top:8px"></div>
+        </form>
+
+        <div style="margin-top:14px;color:var(--muted);font-size:0.9rem">
+          <strong id="sobre">Sobre</strong>
+          <p style="margin-top:8px;color:var(--muted)">Modelo estático. Para formulário real, opções abaixo.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> — Seu Site. Deploy rápido: GitHub Pages / Netlify.
+    </footer>
+  </div>
+
+  <script>
+    // pequeno JS para demo: formulário fake (sem backend)
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('primaryBtn').addEventListener('click', ()=> {
+      window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'});
+      document.getElementById('msg').focus();
+    });
+
+    async function submitForm(e){
+      e.preventDefault();
+      const resEl = document.getElementById('formResult');
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+      // Sem backend: mostramos instrução. Para form real, integre a um endpoint.
+      resEl.textContent = 'Pronto: copia o conteúdo do formulário e cole no seu e-mail — ou configure Formspree/Netlify Forms.';
+      setTimeout(()=> resEl.textContent = '', 6000);
+      console.log({name,email,msg});
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
